@@ -16,10 +16,13 @@
 package com.fairphone.common;
 
 import android.annotation.NonNull;
+import android.annotation.Nullable;
 import android.annotation.StringDef;
 import android.util.Log;
+import android.util.Pair;
 
 import java.lang.annotation.Retention;
+import java.util.List;
 
 import static java.lang.annotation.RetentionPolicy.SOURCE;
 
@@ -55,8 +58,33 @@ public abstract class Core {
     })
     public @interface LogcatBuffer {}
 
+    /**
+     * Identifier used for distinguishing the different modules.
+     *
+     * Modules in this case are classified as user removable/swappable hardware.
+     */
+    public static final String BATTERY_MODULE = "battery_module";
+    public static final String BOTTOM_MODULE = "bottom_module";
+    public static final String CAMERA_MODULE = "camera_module";
+    public static final String CORE_MODULE = "core_module";
+    public static final String DISPLAY_MODULE = "display_module";
+    public static final String SPEAKER_MODULE = "speaker_module";
+    public static final String TOP_MODULE = "top_module";
+    @Retention(SOURCE)
+    @StringDef({
+            BATTERY_MODULE,
+            BOTTOM_MODULE,
+            CAMERA_MODULE,
+            CORE_MODULE,
+            DISPLAY_MODULE,
+            SPEAKER_MODULE,
+            TOP_MODULE
+    })
+    public @interface ModuleName {}
+
+    static final String TAG = Core.class.getSimpleName();
+
     private static final int LIBRARY_VERSION = 0;
-    private static final String TAG = Core.class.getSimpleName();
 
     private static Core sInstance;
 
@@ -95,4 +123,40 @@ public abstract class Core {
      * Stop logcat logging.
      */
     public abstract void logcatStop();
+
+    /**
+     * Get a list of available user replaceable modules.
+     *
+     * @return A list {@code ModuleName}s.
+     */
+    @NonNull
+    public abstract List<String> getModuleList();
+
+    /**
+     * Get the identifier for a module.
+     *
+     * Module identifiers will be used as user facing strings to identify modules in the device.
+     * They will also be used when packing up crash information to help diagnose issues relating to
+     * specific hardware.
+     *
+     * @param module The {@code ModuleName} to get the id for.
+     * @return The module identifier if available. An empty string indicates there is no available
+     *         identifier for the module. {@code null} represents any issue getting the module id.
+     */
+    @Nullable
+    public abstract String getModuleId(@NonNull @ModuleName String module);
+
+    /**
+     * Get additional information related to a module.
+     *
+     * This additional information will be used to provide the user with information related to the
+     * specific module.
+     *
+     * @param module The {@code ModuleName} to get the information for.
+     * @return Additional information related to the module. An empty string indicates there is no
+     *         additional information available. {@code null} represents any issue getting the
+     *         module information.
+     */
+    @Nullable
+    public abstract String getModuleInfo(@NonNull @ModuleName String module);
 }
