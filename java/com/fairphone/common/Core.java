@@ -15,6 +15,14 @@
  */
 package com.fairphone.common;
 
+import android.annotation.NonNull;
+import android.annotation.StringDef;
+import android.util.Log;
+
+import java.lang.annotation.Retention;
+
+import static java.lang.annotation.RetentionPolicy.SOURCE;
+
 /**
  * Provide an interface extending Android's framework.
  *
@@ -23,7 +31,43 @@ package com.fairphone.common;
  */
 public abstract class Core {
 
+    /**
+     * Available logcat buffers to log.
+     *
+     * Default: main,system,crash
+     */
+    public static final String LOGCAT_ALL = "all";
+    public static final String LOGCAT_CRASH = "crash";
+    public static final String LOGCAT_DEFAULT = "default";
+    public static final String LOGCAT_EVENTS = "events";
+    public static final String LOGCAT_MAIN = "main";
+    public static final String LOGCAT_RADIO = "radio";
+    public static final String LOGCAT_SYSTEM = "system";
+    @Retention(SOURCE)
+    @StringDef({
+            LOGCAT_ALL,
+            LOGCAT_CRASH,
+            LOGCAT_DEFAULT,
+            LOGCAT_EVENTS,
+            LOGCAT_MAIN,
+            LOGCAT_RADIO,
+            LOGCAT_SYSTEM
+    })
+    public @interface LogcatBuffer {}
+
     private static final int LIBRARY_VERSION = 0;
+    private static final String TAG = Core.class.getSimpleName();
+
+    private static Core sInstance;
+
+    @NonNull
+    public static Core getInstance() {
+        if (sInstance == null) {
+            Log.i(TAG, "Instantiating Fairphone's framework interface");
+            sInstance = new CoreImpl();
+        }
+        return sInstance;
+    }
 
     /**
      * Get this interface's version number.
@@ -33,4 +77,22 @@ public abstract class Core {
     public final int getVersion() {
         return LIBRARY_VERSION;
     }
+
+    /**
+     * Start logcat logging.
+     *
+     * Logcat has access to different buffers when logging. By default these are main, system and
+     * crash. The full list of buffer types can be found in {@code LogcatBuffer}.
+     *
+     * Starting logcat from here will persist selected logs and make them available across reboots.
+     * These logs will be provided when obtaining crash information.
+     *
+     * @param bufferNames Variable length arguments for {@code LogcatBuffer}s to log.
+     */
+    public abstract void logcatStart(@NonNull @LogcatBuffer String... bufferNames);
+
+    /**
+     * Stop logcat logging.
+     */
+    public abstract void logcatStop();
 }
