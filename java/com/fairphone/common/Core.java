@@ -147,6 +147,30 @@ public abstract class Core {
     public abstract void logcatStop();
 
     /**
+     * Get the cumulative system uptime since the last recorded system crash.
+     *
+     * This value represents data used to calculate the Mean Time Between Failures for the system.
+     * It is reset back to 0 on fatal errors that cause the device to reboot. It is the ongoing
+     * value to provide additional statistics for devices that do not crash.
+     *
+     * @return The cumulative system uptime in milliseconds since the last crash causing a device
+     *         reboot. {@code -1L} if there was an error.
+     */
+    public abstract long getUptimeSinceLastSystemCrash();
+
+    /**
+     * Get the cumulative system uptime since the last recorded modem crash.
+     *
+     * This value represents data used to calculate the Mean Time Between Failures for the modem.
+     * It is reset back to 0 on fatal errors that cause the modem to reboot. It is the ongoing
+     * value to provide additional statistics for modems that do not crash.
+     *
+     * @return The cumulative system uptime in milliseconds since the last crash causing a modem
+     *         reboot. {@code -1L} if there was an error.
+     */
+    public abstract long getUptimeSinceLastModemCrash();
+
+    /**
      * Get a list of available user replaceable modules.
      *
      * @return A list {@code ModuleName}s.

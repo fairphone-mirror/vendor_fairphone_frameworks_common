@@ -42,6 +42,20 @@ final class CoreImpl extends Core {
     }
 
     /** {@inheritDoc} */
+    @Override
+    public long getUptimeSinceLastSystemCrash() {
+        // TODO: Get the cumulative system uptime since the last device reboot caused by a crash.
+        return -1L;
+    }
+
+    /** {@inheritDoc} */
+    @Override
+    public long getUptimeSinceLastModemCrash() {
+        // TODO: Get the cumulative modem uptime since the last modem reboot caused by a modem crash.
+        return -1L;
+    }
+
+    /** {@inheritDoc} */
     @NonNull
     @Override
     public List<String> getModuleList() {
