@@ -53,6 +53,15 @@ final class CoreImpl extends Core {
     /** {@inheritDoc} */
     @Nullable
     @Override
+    public List<String> getComponentList() {
+        List<String> components = new ArrayList<>();
+        //TODO: Get list of ComponentName
+        return components;
+    }
+
+    /** {@inheritDoc} */
+    @NonNull
+    @Override
     public String getModuleId(@NonNull @ModuleName String module) {
         String id = null;
 
@@ -116,6 +125,78 @@ final class CoreImpl extends Core {
                 break;
             default:
                 Log.e(TAG, "Unhandled module: " + module);
+                break;
+        }
+
+        return description;
+    }
+
+    /** {@inheritDoc} */
+    @Nullable
+    @Override
+    public String getComponentId(@NonNull @ComponentName String component) {
+        String id = null;
+
+        switch(component) {
+            case BASEBAND_PROCESSOR:
+                //TODO: Get id
+                break;
+            case CPU:
+                //TODO: Get id
+                break;
+            case FINGERPRINT:
+                //TODO: Get id
+                break;
+            case FRONT_CAMERA:
+                //TODO: Get id
+                break;
+            case MEMORY:
+                //TODO: Get id
+                break;
+            case NFC:
+                //TODO: Get id
+                break;
+            case REAR_CAMERA:
+                //TODO: Get id
+                break;
+            default:
+                Log.e(TAG, "Unhandled component: " + component);
+                break;
+        }
+
+        return id;
+    }
+
+    /** {@inheritDoc} */
+    @Nullable
+    @Override
+    public String getComponentInfo(@NonNull @ComponentName String component) {
+        String description = null;
+
+        switch(component) {
+            case BASEBAND_PROCESSOR:
+                //TODO: Get extra
+                break;
+            case CPU:
+                //TODO: Get extra
+                break;
+            case FINGERPRINT:
+                //TODO: Get extra
+                break;
+            case FRONT_CAMERA:
+                //TODO: Get extra
+                break;
+            case MEMORY:
+                //TODO: Get extra
+                break;
+            case NFC:
+                //TODO: Get extra
+                break;
+            case REAR_CAMERA:
+                //TODO: Get extra
+                break;
+            default:
+                Log.e(TAG, "Unhandled component: " + component);
                 break;
         }
 

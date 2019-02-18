@@ -82,6 +82,28 @@ public abstract class Core {
     })
     public @interface ModuleName {}
 
+    /**
+     * Identifier used for distinguishing the different components.
+     */
+    public static final String BASEBAND_PROCESSOR = "baseband_processor";
+    public static final String CPU = "cpu";
+    public static final String FINGERPRINT = "fingerprint";
+    public static final String FRONT_CAMERA = "front_camera";
+    public static final String MEMORY = "memory";
+    public static final String NFC = "nfc";
+    public static final String REAR_CAMERA = "rear_camera";
+    @Retention(SOURCE)
+    @StringDef({
+            BASEBAND_PROCESSOR,
+            CPU,
+            FINGERPRINT,
+            FRONT_CAMERA,
+            MEMORY,
+            NFC,
+            REAR_CAMERA
+    })
+    public @interface ComponentName {}
+
     static final String TAG = Core.class.getSimpleName();
 
     private static final int LIBRARY_VERSION = 0;
@@ -133,6 +155,14 @@ public abstract class Core {
     public abstract List<String> getModuleList();
 
     /**
+     * Get a list of available components.
+     *
+     * @return A list {@code ComponentName}s.
+     */
+    @NonNull
+    public abstract List<String> getComponentList();
+
+    /**
      * Get the identifier for a module.
      *
      * Module identifiers will be used as user facing strings to identify modules in the device.
@@ -159,4 +189,33 @@ public abstract class Core {
      */
     @Nullable
     public abstract String getModuleInfo(@NonNull @ModuleName String module);
+
+    /**
+     * Get the identifier for a component.
+     *
+     * Component identifiers will be used as user facing strings to identify components in the
+     * device. They will also be used when packing up crash information to help diagnose issues
+     * relating to specific hardware.
+     *
+     * @param component The {@code ComponentName} to get the id for.
+     * @return The component identifier if available. An empty string indicates there is no
+     *         available identifier for the component. {@code null} represents any issue getting the
+     *         component id.
+     */
+    @Nullable
+    public abstract String getComponentId(@NonNull @ComponentName String component);
+
+    /**
+     * Get the identifier and information for a component.
+     *
+     * This additional information will be used to provide the user with information related to the
+     * specific component.
+     *
+     * @param component The {@code ComponentName} to get the information for.
+     * @return Additional information related to the component. An empty string indicates there is
+     *         no additional information available. {@code null} represents any issue getting the
+     *         component information.
+     */
+    @Nullable
+    public abstract String getComponentInfo(@NonNull @ComponentName String component);
 }
