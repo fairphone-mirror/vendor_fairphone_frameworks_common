@@ -20,6 +20,7 @@ import android.annotation.Nullable;
 import android.annotation.StringDef;
 import android.util.Log;
 import android.util.Pair;
+import com.fairphone.common.crash.Crash;
 
 import java.lang.annotation.Retention;
 import java.util.List;
@@ -145,6 +146,16 @@ public abstract class Core {
      * Stop logcat logging.
      */
     public abstract void logcatStop();
+
+    /**
+     * Retrieve all known crashes.
+     *
+     * Calling this function obtains all crash information stored by the device. Once called, this
+     * information stored on the system is removed.
+     *
+     * @return A list of all crashes known to the device.
+     */
+    public abstract List<Crash> getCrashes();
 
     /**
      * Get the cumulative system uptime since the last recorded system crash.

@@ -19,6 +19,7 @@ import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.util.Log;
 import android.util.Pair;
+import com.fairphone.common.crash.Crash;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,6 +40,14 @@ final class CoreImpl extends Core {
     public void logcatStop() {
         // TODO: Stop logcat logging
         return;
+    }
+
+    /** {@inheritDoc} */
+    @Override
+    public List<Crash> getCrashes() {
+        List<Crash> crashes = new ArrayList<>();
+        //TODO: Get all known crashes
+        return crashes;
     }
 
     /** {@inheritDoc} */
